@@ -10,14 +10,14 @@ One line per decision: date | decision | reason.
 - 2026-11-18 | New `.venv-gpu` with torch 2.11.0+cu128 (newest CUDA build on the cu128 index); `.venv-ml` untouched | 2.14.1 has no CUDA wheel there; keeps working env stable.
 - 2026-11-18 | Dashboard: React + Vite + TS + Tailwind + Plotly.js + NiiVue, served by FastAPI on 127.0.0.1 (no Streamlit) | User found Streamlit UI poor; this stack is free, offline, professional.
 - 2026-11-18 | Git tracks code only; status/handoff files with subject IDs excluded | ADNI/OASIS DUAs; no subject IDs in tracked files.
-- 2026-11-18 | IDA accessed through user's Chrome (Claude in Chrome) | Cloudflare blocked the embedded browser pane.
+- 2026-11-18 | IDA accessed through the user's own Chrome browser | Cloudflare blocked the embedded browser pane.
 - 2026-11-18 | AIBL: user's IDA account has no AIBL access; user is applying. Pipeline built cohort-agnostic so AIBL can be added later as 2nd external test | Not on critical path; paper stands on ADNI->OASIS-3.
 - 2026-11-18 | ADNI tables taken from ADNIMERGE2 R package (read with pyreadr) | Individual table downloads failed due to ISP public-IP rotation; ADNIMERGE2 contains all needed tables.
 - 2026-11-18 | ADNI images fetched with src/fetch_urls.py (HTTP range-resume + retries) from IDA pre-signed URL lists, batch A split into 10 zips | Chrome downloads failed on IP changes; resumable CLI survives them.
 - 2026-11-18 | Baseline image = earliest T1 date per subject; prefer non-repeat, non-_ND series; dx from DXSUM within +/-180 d | Leakage-free one-scan-per-subject; 3,153 subjects selected (A=600, B=2,553).
 - 2026-11-19 | AIBL application already submitted by user (status PENDING, PI = user, proposed analysis = external validation). If approved: AIBL Management Committee must review manuscripts (<=2 weeks) before submission; required author-line + acknowledgment text | Keeps AIBL optional; paper timeline must add 2 weeks if AIBL used.
 - 2026-11-19 | Preprocessing: if affine template-correlation < 0.3, search 24 axis-aligned initial orientations at 3 mm and keep best; scans still < 0.3 are excluded by QC | 116/839 OASIS-3 'Vision' scans have sagittal data labelled axial in the header; plain affine fails on them.
-- 2026-11-19 | Long jobs launched from the user's PowerShell terminal (Start-Process) instead of the Claude session | A session interruption killed all session-spawned background jobs at 00:38.
+- 2026-11-19 | Long jobs launched from the user's PowerShell terminal (Start-Process) instead of the interactive session | A session interruption killed all session-spawned background jobs at 00:38.
 - 2026-11-19 | ROI atlas: Harvard-Oxford cortical (L/R split, 96) + 16 subcortical incl. hippocampus/amygdala (nilearn, FSL MNI152) resampled to MNI2009c 1 mm, instead of CerebrA | Freely fetchable offline-cacheable; amendment made before any attribution analysis.
 - 2026-11-19 | ROI attribution = mean |IG| per voxel within ROI (density), normalised to sum 1 | Sum-per-ROI is dominated by ROI size; amendment before any trained-model attribution.
 - 2026-11-19 | Frozen baselines re-evaluated on the complete OASIS-3 cohort (1,376 scans; earlier run used the 839 then downloaded). Same frozen config, no changes; this run supersedes the partial one | Test-set completeness, not tuning.
