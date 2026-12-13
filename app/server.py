@@ -65,7 +65,7 @@ def meta():
     return {"git_hash": _git_hash(), "local_data": LOCAL_DATA,
             "title": "When Explanations Drift: Label-Aware Cross-Cohort Evaluation and "
                      "Attribution-Based Failure Detection for MRI-Based Early Alzheimer's Detection",
-            "disclaimer": "Research prototype. Not a medical device. Not for clinical use."}
+            "disclaimer": "Research software. Not a medical device. Not for clinical use."}
 
 
 @app.get("/api/table/{name}")
@@ -232,7 +232,7 @@ def job_status(jid: str):
 
 @app.get("/api/job/{jid}/{name}")
 def job_file(jid: str, name: str):
-    if not (SAFE.match(jid) and name in {"brain", "brain_disp", "attr_cn_ad", "attr_cn_mci", "gradcam_cn_ad", "gradcam_cn_mci"}):
+    if not (SAFE.match(jid) and name in {"brain", "brain_disp", "attr_cn_ad", "attr_cn_mci", "gradcam_cn_ad", "gradcam_cn_mci", "attr_mc", "gradcam_mc"}):
         raise HTTPException(400)
     p = JOBS / jid / f"{name}.nii.gz"
     if not p.exists():
@@ -247,7 +247,8 @@ if DIST.exists():
         f = DIST / path
         if path and f.is_file():
             return FileResponse(f)
-        return FileResponse(DIST / "index.html")
+        # never cache the page shell, so a rebuilt frontend always loads
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
 else:
     @app.get("/")
     def root():

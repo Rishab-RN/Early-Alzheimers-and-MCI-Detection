@@ -10,6 +10,7 @@ function get<T>(url: string): Promise<T> {
 export const api = {
   table: (name: string) => get<TableResp>(`/api/table/${name}`),
   file: (folder: string, name: string) => get<TableResp>(`/api/file/${folder}/${name}`).catch(() => null),
+  list: (folder: string) => get<{ synthetic: boolean; names: string[] }>(`/api/list/${folder}`),
   status: () => get<{ status: Record<string, Record<string, unknown>> }>("/api/status"),
   maps: () => get<{ names: string[] }>("/api/maps"),
 };

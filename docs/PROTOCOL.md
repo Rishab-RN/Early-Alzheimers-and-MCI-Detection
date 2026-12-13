@@ -64,6 +64,15 @@ AUROC, balanced accuracy, accuracy, precision, recall, F1, ECE (15 bins); 95% CI
 | medicalnet_cn_mci | same as medicalnet_cn_ad | CN vs MCI | 2026-11-19 | see git log |
 | mlp_cn_ad | MLP (256-64) on 8 mm voxels, PCA 128, early stop on ADNI val AUROC (faculty Level 1 ANN baseline) | CN vs AD | 2026-11-23 | see git log |
 | mlp_cn_mci | same as mlp_cn_ad | CN vs MCI | 2026-11-23 | see git log |
+| final_mc | all_ordinal_cn_mci_ad ensemble (9 members), TTA=False, bias=[0.0, 0.5, 0.8], val macro-AUROC 0.7916 | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| resnet3d_cn_mci_ad | 3-member ensemble, temps per member, bias [0.0, 1.4, 1.5] | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| medicalnet_cn_mci_ad | 3-member ensemble, temps per member, bias [0.0, 0.1, 0.3] | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| dual_cn_mci_ad | 3-member ensemble, temps per member, bias [0.0, 0.5, 0.6] | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| resnet3d_cn_mci_ad_softmax | 1-member ensemble, temps per member, bias [0.0, -0.4, 0.9] | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| all_ordinal_cn_mci_ad | 9-member ensemble, temps per member, bias [0.0, 0.5, 0.8] | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| age_only_cn_mci_ad | 3-class baseline (amendment A3) | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| hv_age_cn_mci_ad | 3-class baseline (amendment A3) | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
+| mlp_cn_mci_ad | 3-class baseline (amendment A3) | CN vs MCI vs AD | 2026-12-12 14:59 | 4fece41 + src 7a5a2f50987b |
 
 ## Amendments
 (none)
@@ -79,3 +88,20 @@ Age-matched subset: 1:1 nearest-age matching within sex, caliper 2 years.
 ## Amendments
 - 2026-11-19: ROI atlas = Harvard-Oxford cortical+subcortical (references/atlas_ho_mni2009c_1mm.nii.gz) instead of CerebrA + HO-subcortical. Made before any attribution was computed.
 - 2026-11-19: Shift decomposition (C1) fixed as sequential matching on frozen-ensemble predictions: total drop D0 (clinical, all) -> D1 (amyloid labels) -> D2 (+ age/sex matching) -> D3 (+ 3T only); components label_definition=D0-D1, age_sex=D1-D2, field_strength=D2-D3, residual=D3; 1,000 joint subject bootstraps. Specified before any CNN external evaluation (src/shift_decomposition.py).
+- 2026-12-09 | **Amendment A3: primary task becomes 3-class CN / MCI / AD (T0).** Motivation: study scope (one model for the disease continuum), decided by the authors before any 3-class model exists; not motivated by any OASIS-3/AIBL result. Specification, fixed now:
+  - Training label: ADNI clinical diagnosis (CN / MCI / AD) as before. Same subject-level 70/15/15 split.
+  - Models (all 2 mm, AdamW lr 3e-4 (MedicalNet encoder x0.3), wd 1e-4, cosine, bs 4 x accum 2, AMP, <=50 epochs, patience 10, class-balanced sampling, checkpoint = best ADNI-val macro-AUROC (one-vs-rest)):
+    resnet3d ordinal (seeds 0-2); medicalnet ordinal (seeds 0-2); dual-stream (best backbone + 1 mm bilateral hippocampus/amygdala patches 48^3 at Harvard-Oxford centroids, shared ResNet-10 patch encoder; seeds 0-2); resnet3d softmax (seed 0, head ablation).
+  - Ordinal head (CORAL-style): P(y>k)=sigmoid(g(x)+b_k), b_1 <= b_0; P(CN)=1-P(y>0), P(MCI)=P(y>0)-P(y>1), P(AD)=P(y>1). g(x) = continuum score.
+  - Final model chosen on ADNI val only: backbone/ensemble by val macro-AUROC; dual stream adopted only if it improves val macro-AUROC; per-seed temperature; class-bias offsets maximising val balanced accuracy; test-time shift augmentation. Frozen (table below, with git hash) before any OASIS-3 3-class evaluation.
+  - Baselines in 3-class form (multinomial logistic regression, fit on ADNI train): age only; hippocampal volume/ICV + age; MLP (256-64, 8 mm voxels, PCA 128).
+  - Fusion (secondary, "MRI + clinical"): multinomial logistic regression on [continuum score, class probabilities, age, sex, APOE e4 count (+missing indicator), education], fit with 5-fold CV on ADNI val. MMSE / CDR / ADAS are never inputs (they define labels).
+  - Binary T1 (CN vs AD) and T2 (CN vs MCI) are derived from the 3-class model on the corresponding subject subsets (score = P(pos)/(P(pos)+P(CN))); the 2026-11-23 prototype binary runs remain a recorded preliminary analysis.
+  - Metrics: accuracy, balanced accuracy, macro + per-class precision/recall/F1, macro + per-class one-vs-rest AUROC, quadratic-weighted kappa, multiclass ECE (15 bins, top-label), 3x3 confusion; 2,000 subject bootstraps; pairwise AUROC with DeLong; model comparisons by paired bootstrap / DeLong with Holm correction.
+  - External headline label for 3-class = CDR (OASIS-3 has only 37 clinical-MCI and 15 amyloid-MCI subjects, a cohort-size fact known from the label table, not a test result); clinical and amyloid reported within C1.
+  - C1 adds: 3x3 label-migration matrices and an order-invariant Shapley decomposition (mean over the 3! orderings of {label, age/sex, field strength}) of the macro-AUROC drop, reported next to the pre-registered sequential version.
+  - C2/C3: attributions for the predicted class; per-class profiles; ADRS uses per-predicted-class reference distributions (CLR -> PCA(10) fit on ADNI val -> Mahalanobis, Ledoit-Wolf covariance):
+    ADRS(x) = sqrt((u - mu_c)^T S_c^{-1} (u - mu_c)), u = P clr(a(x)), c = predicted class.
+    Combined reliability score (exploratory): logistic stacking of MSP, MC-dropout variance and ADRS fit on ADNI val.
+  - N2 (new, exploratory): continuum score g(x) evaluated zero-shot for sMCI vs pMCI (conv36) and its Spearman correlation with CDR-SB and MMSE; none used in training.
+  - Sanity test upgraded to full cascading randomisation (top -> bottom).

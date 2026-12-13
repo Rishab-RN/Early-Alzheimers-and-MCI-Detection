@@ -26,6 +26,11 @@ def main() -> None:
     for f in FILES:
         if not (REF / f).exists():
             print("downloading", f); urlretrieve(TF + f, REF / f)
+    if (REF / "atlas_ho_mni2009c_1mm.nii.gz").exists() and (REF / "atlas_ho_labels.csv").exists():
+        print("references ready: atlas already present (shipped with the repository)")
+        return
+    # Rebuild from nilearn's Harvard-Oxford download (its NITRC source has returned an HTML page instead of the archive,
+    # so the repository ships the derived atlas and this branch is only a fallback).
     from nilearn import datasets, image
     ref = nib.load(str(REF / FILES[1]))
     cort = datasets.fetch_atlas_harvard_oxford("cort-maxprob-thr25-1mm", symmetric_split=True)

@@ -1,0 +1,113 @@
+roi,ad_minus_mci,ad_prior
+Right Planum Polare,0.005491845977727911,False
+Left Amygdala,0.004515970713977916,True
+Right Hippocampus,0.004180776825806223,True
+"Right Middle Temporal Gyrus, anterior division",0.0036876194854786187,True
+Right Heschl's Gyrus (includes H1 and H2),0.0031633974185150283,False
+Left Planum Polare,0.002860905762081905,False
+"Left Middle Temporal Gyrus, posterior division",0.0027613891289000273,True
+"Left Superior Temporal Gyrus, anterior division",0.0026382639912435613,False
+Left Hippocampus,0.002558624819796393,True
+Right Amygdala,0.00244543400560384,True
+"Right Middle Temporal Gyrus, posterior division",0.0024227008585690976,True
+"Left Superior Temporal Gyrus, posterior division",0.002376867799828755,False
+"Right Inferior Temporal Gyrus, posterior division",0.0018958999942253543,True
+Right Planum Temporale,0.0016654144785190174,False
+"Right Superior Temporal Gyrus, posterior division",0.0016383717696069645,False
+Left Planum Temporale,0.0015905870184912616,False
+"Right Temporal Fusiform Cortex, posterior division",0.0015400480086339551,True
+"Left Middle Temporal Gyrus, anterior division",0.0015168414924012288,True
+"Left Inferior Temporal Gyrus, posterior division",0.0011671200082675852,True
+"Left Middle Temporal Gyrus, temporooccipital part",0.001135098240648846,True
+"Right Superior Temporal Gyrus, anterior division",0.0011033013809334906,False
+"Right Parahippocampal Gyrus, posterior division",0.0010206098118338922,True
+"Left Temporal Fusiform Cortex, anterior division",0.0008846353284545014,True
+Right Parietal Opercular Cortex,0.0007677286164643918,False
+Left Heschl's Gyrus (includes H1 and H2),0.0006429025948364135,False
+Left Angular Gyrus,0.000625787409314993,False
+Right Insular Cortex,0.0005499172578239571,False
+"Left Inferior Temporal Gyrus, temporooccipital part",0.0005400342301414333,True
+Right Temporal Occipital Fusiform Cortex,0.00047821534281788534,False
+"Left Inferior Temporal Gyrus, anterior division",0.0004456954537058501,True
+"Right Middle Temporal Gyrus, temporooccipital part",0.0003979492551278729,True
+"Left Supramarginal Gyrus, posterior division",0.0003928218013161105,False
+Right Angular Gyrus,0.00037887786113825414,False
+Left Central Opercular Cortex,0.00033811111039375435,False
+"Right Supramarginal Gyrus, posterior division",0.0003351441158967079,False
+"Left Temporal Fusiform Cortex, posterior division",0.00031728099071097124,True
+"Right Cingulate Gyrus, posterior division",0.00026111108054121786,False
+Right Central Opercular Cortex,0.00024168254140237173,False
+"Right Inferior Temporal Gyrus, temporooccipital part",0.00015886379470356985,True
+Right Superior Parietal Lobule,0.00015150002583555673,False
+"Left Lateral Occipital Cortex, inferior division",0.00012186373889355121,False
+Right Putamen,0.00010925548541497292,False
+"Right Lateral Occipital Cortex, superior division",9.22593693195305e-05,False
+Right Precentral Gyrus,8.254308030214365e-05,False
+Left Temporal Occipital Fusiform Cortex,6.70397771445775e-05,False
+Right Cuneal Cortex,5.60901569459293e-05,False
+Right Occipital Pole,4.206605347349245e-05,False
+Left Insular Cortex,4.194253075899025e-05,False
+Right Thalamus,3.817529612489337e-05,False
+Right Superior Frontal Gyrus,3.075600091573304e-05,False
+Left Parietal Opercular Cortex,-1.5194069986385235e-05,False
+Left Superior Frontal Gyrus,-2.2906555189565383e-05,False
+Right Supracalcarine Cortex,-2.984728277098843e-05,False
+"Right Lateral Occipital Cortex, inferior division",-4.310921585844521e-05,False
+"Left Supramarginal Gyrus, anterior division",-9.056345584128843e-05,False
+Right Postcentral Gyrus,-0.00011115341406251335,False
+Left Middle Frontal Gyrus,-0.00013739723111745204,False
+"Right Supramarginal Gyrus, anterior division",-0.00014260805166174347,False
+Left Precentral Gyrus,-0.00015271403722397258,False
+"Left Cingulate Gyrus, posterior division",-0.00016202374273512283,False
+Right Temporal Pole,-0.00019314807224204283,True
+Left Occipital Pole,-0.00019823504251262878,False
+"Right Temporal Fusiform Cortex, anterior division",-0.00020347999185045193,True
+Right Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex),-0.00022865965476056432,False
+"Left Lateral Occipital Cortex, superior division",-0.00023278851494654617,False
+Right Middle Frontal Gyrus,-0.0002479658293739716,False
+Left Postcentral Gyrus,-0.0002683512708072807,False
+Left Putamen,-0.00027364960596927383,False
+"Left Inferior Frontal Gyrus, pars opercularis",-0.00027560715869408324,False
+Left Temporal Pole,-0.0002818928735504062,True
+Right Occipital Fusiform Gyrus,-0.0003050351793944324,False
+Left Superior Parietal Lobule,-0.0003082413639957562,False
+"Right Inferior Frontal Gyrus, pars opercularis",-0.00031297533440791635,False
+Left Supracalcarine Cortex,-0.0003306683542315869,False
+Right Lingual Gyrus,-0.0003609303483224609,False
+Left Cuneal Cortex,-0.00037882486712708654,False
+"Right Inferior Temporal Gyrus, anterior division",-0.00038191723626636656,True
+Left Frontal Opercular Cortex,-0.0003998681655852489,False
+Right Intracalcarine Cortex,-0.0004585064457630888,False
+Right Precuneous Cortex,-0.00046777134380720847,False
+Left Thalamus,-0.0005523286877364558,False
+Left Frontal Pole,-0.0006480354000791321,False
+"Left Inferior Frontal Gyrus, pars triangularis",-0.0007394594485077063,False
+Left Frontal Orbital Cortex,-0.0008350593288313341,False
+Left Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex),-0.0008502373426884321,False
+Right Frontal Pole,-0.0008604481778157255,False
+Right Pallidum,-0.0009592176524325594,False
+Left Lingual Gyrus,-0.0009767620299976788,False
+Left Occipital Fusiform Gyrus,-0.0009937714899353415,False
+"Right Inferior Frontal Gyrus, pars triangularis",-0.001050883816527473,False
+"Left Parahippocampal Gyrus, posterior division",-0.001079832466925109,True
+Left Precuneous Cortex,-0.0011271819508051049,False
+Right Frontal Orbital Cortex,-0.00120357004223773,False
+Right Frontal Opercular Cortex,-0.0012197874210346706,False
+Right Caudate,-0.0014616084140634047,False
+Left Intracalcarine Cortex,-0.001527355929899543,False
+Right Paracingulate Gyrus,-0.0015732274269578492,False
+"Right Parahippocampal Gyrus, anterior division",-0.001591929543140809,True
+Left Pallidum,-0.0016555827995122334,False
+Right Lateral Ventricle,-0.0018226885423485925,False
+Right Subcallosal Cortex,-0.0018396905840361855,False
+"Right Cingulate Gyrus, anterior division",-0.0019232694855472778,False
+Left Lateral Ventricle,-0.0020139177555707367,False
+Left Accumbens,-0.0023330499606005195,False
+Left Paracingulate Gyrus,-0.002484292519441624,False
+Right Accumbens,-0.0025283489174608015,False
+"Left Parahippocampal Gyrus, anterior division",-0.0026471466032510806,True
+Left Caudate,-0.0028156887041379947,False
+Left Subcallosal Cortex,-0.003072925216172773,False
+Right Frontal Medial Cortex,-0.003460233414348403,False
+"Left Cingulate Gyrus, anterior division",-0.0034647892771337285,False
+Left Frontal Medial Cortex,-0.0036389852317766473,False

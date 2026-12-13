@@ -3,19 +3,21 @@ import { Niivue } from "@niivue/niivue";
 import { api, fmt, type Row } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { C, Chart } from "../components/Chart";
+import { Sparkles } from "lucide-react";
 import { Kpi, Note, Page, Pending, Seg } from "../components/ui";
+import ExplainMC from "./ExplainMC";
 
 type Task = "cn_ad" | "cn_mci";
 type Coh = "adni" | "oasis3";
 
-function BrainViewer({ mapName }: { mapName: string | null }) {
+export function BrainViewer({ mapName }: { mapName: string | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const nv = useRef<Niivue | null>(null);
   const [view, setView] = useState<"multi" | "render">("multi");
   useEffect(() => {
     if (!canvas.current) return;
     if (!nv.current) {
-      nv.current = new Niivue({ backColor: [1, 1, 1, 1], show3Dcrosshair: false, isColorbar: true, crosshairColor: [0.31, 0.27, 0.9, 0.6] });
+      nv.current = new Niivue({ backColor: [1, 1, 1, 1], show3Dcrosshair: false, isColorbar: false, crosshairColor: [0.31, 0.27, 0.9, 0.6] });
       nv.current.attachToCanvas(canvas.current);
     }
     const vols: { url: string; name: string; colormap: string; opacity?: number; cal_min?: number; cal_max?: number }[] =
@@ -36,7 +38,7 @@ function BrainViewer({ mapName }: { mapName: string | null }) {
   );
 }
 
-export default function Explain() {
+function ExplainBinary() {
   const [task, setTask] = useState<Task>("cn_ad");
   const [coh, setCoh] = useState<Coh>("adni");
   const [meth, setMeth] = useState<"ig" | "gradcam">("ig");
@@ -51,12 +53,11 @@ export default function Explain() {
   const top = (a?.rows ?? []).slice(0, 15);
   const oByRoi = new Map((o?.rows ?? []).map((r) => [r.roi, r]));
   const bars = [
-    { type: "bar", orientation: "h", name: "ADNI", y: top.map((r) => r.roi), x: top.map((r) => r.mean), marker: { color: top.map((r) => (String(r.ad_prior) === "true" || r.ad_prior === true ? C.int : "#a5b4fc")) } },
+    { type: "bar", orientation: "h", name: "ADNI", y: top.map((r) => r.roi), x: top.map((r) => r.mean), marker: { color: top.map((r) => (String(r.ad_prior) === "true" || r.ad_prior === true ? C.int : C.soft)) } },
     ...(o ? [{ type: "bar", orientation: "h", name: "OASIS-3", y: top.map((r) => r.roi), x: top.map((r) => (oByRoi.get(r.roi) as Row | undefined)?.mean ?? null), marker: { color: C.ext } }] : []),
   ];
   return (
-    <Page eyebrow="Explainability (C2)" title="What does the model look at, and does it stay the same on a new cohort?"
-      lead="Integrated Gradients and Grad-CAM attributions are averaged over subjects and aggregated to 112 Harvard-Oxford brain regions, so explanations can be compared with numbers across cohorts instead of eyeballing individual heat-maps.">
+    <>
       <div className="flex flex-wrap items-center gap-4">
         <Seg value={task} onChange={setTask} options={[["cn_ad", "CN vs AD"], ["cn_mci", "CN vs MCI"]]} />
         <Seg value={coh} onChange={setCoh} options={[["adni", "ADNI"], ["oasis3", "OASIS-3"]]} />
@@ -68,7 +69,7 @@ export default function Explain() {
           <Kpi label="AD-region focus (ADNI)" value={fmt(st("adni", "ad_prior_mass")?.value, 2)} sub="share of attribution in a-priori AD regions (chance ≈ 0.23)" />
           <Kpi label="AD-region focus (OASIS-3)" value={fmt(st("oasis3", "ad_prior_mass")?.value, 2)} sub="same measure on the external cohort" tone="ext" />
           <Kpi label="Cross-cohort agreement" value={fmt(st("adni_vs_oasis3", "spearman")?.value, 2)} sub={`Spearman of region profiles (internal split-half ${fmt(st("adni_split_half", "spearman")?.value, 2)})`} tone="ink" />
-          <Kpi label="Sanity check" value={fmt(st("adni", "randomization_sim")?.value, 2)} sub="similarity to a randomised model (lower = explanations depend on learned weights)" tone="green" />
+          <Kpi label="Sanity check" value={fmt(st("adni", "randomization_sim")?.value, 2)} sub="similarity to a randomised model (lower = explanations depend more on learned weights)" tone="ink" />
         </div>
       </div>
       {a ? (
@@ -79,6 +80,17 @@ export default function Explain() {
       {st("adni", "deletion_auc_attr") && (
         <Note>Faithfulness: removing the regions the model highlights lowers its confidence faster (deletion AUC {fmt(st("adni", "deletion_auc_attr")?.value, 2)}) than removing random regions ({fmt(st("adni", "deletion_auc_random")?.value, 2)}), so the highlighted regions genuinely drive the prediction.</Note>
       )}
+    </>
+  );
+}
+
+export default function Explain() {
+  const [view, setView] = useState<"mc" | "pair">("mc");
+  return (
+    <Page eyebrow="Explainability" icon={Sparkles} title="What does the model look at, and does it stay the same on a new cohort?"
+      lead="Integrated Gradients and Grad-CAM attributions are averaged over subjects and aggregated to 112 Harvard-Oxford brain regions, so explanations can be compared with numbers across cohorts instead of eyeballing individual heat-maps.">
+      <Seg value={view} onChange={setView} options={[["mc", "CN vs MCI vs AD (3-class)"], ["pair", "Earlier binary models"]]} />
+      {view === "mc" ? <ExplainMC /> : <ExplainBinary />}
     </Page>
   );
 }

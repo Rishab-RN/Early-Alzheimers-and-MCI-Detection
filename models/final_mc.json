@@ -1,0 +1,39 @@
+{
+ "config_id": "final_mc",
+ "members": [
+  "resnet3d_cn_mci_ad_s0",
+  "resnet3d_cn_mci_ad_s1",
+  "resnet3d_cn_mci_ad_s2",
+  "medicalnet_cn_mci_ad_s0",
+  "medicalnet_cn_mci_ad_s1",
+  "medicalnet_cn_mci_ad_s2",
+  "medicalnet_dual_cn_mci_ad_s0",
+  "medicalnet_dual_cn_mci_ad_s1",
+  "medicalnet_dual_cn_mci_ad_s2"
+ ],
+ "temps": [
+  1.0,
+  1.096824979694626,
+  1.148698354997035,
+  0.8705505632961241,
+  0.8705505632961241,
+  0.8705505632961241,
+  1.0,
+  0.8705505632961241,
+  0.8312378961427876
+ ],
+ "tta": false,
+ "bias": [
+  0.0,
+  0.5,
+  0.8000000000000003
+ ],
+ "val_mauc": 0.791625234131624,
+ "selected_from": "all_ordinal_cn_mci_ad",
+ "val_mauc_tta": 0.7905587593788844,
+ "val_mauc_no_tta": 0.791625234131624,
+ "frozen": "2026-12-12 14:59",
+ "git_head": "4fece41",
+ "src_sha256": "7a5a2f50987b",
+ "res": 2.0
+}

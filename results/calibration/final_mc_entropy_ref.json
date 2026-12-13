@@ -1,0 +1,7 @@
+{
+ "method": "predictive_entropy",
+ "cutoff": 1.030335256269601,
+ "percentile": 80,
+ "fit_on": "ADNI validation (final_mc, n=471)",
+ "date": "2026-12-13"
+}

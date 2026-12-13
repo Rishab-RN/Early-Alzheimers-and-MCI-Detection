@@ -2,7 +2,9 @@ import { useState } from "react";
 import { api, COHORT, fmt, LABELDEF, MODEL_NAME, modelKey, type Row, type TableResp } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { C, Chart } from "../components/Chart";
-import { Note, Page, Pending, Seg } from "../components/ui";
+import { BarChart3 } from "lucide-react";
+import { Loading, Note, Page, Pending, Seg } from "../components/ui";
+import ResultsMC from "./ResultsMC";
 
 type Task = "cn_ad" | "cn_mci";
 type Def = "clinical" | "cdr" | "amyloid";
@@ -15,6 +17,19 @@ function runFor(rows: Row[], model: string, task: Task) {
 }
 
 export default function Results() {
+  const m0 = useApi(() => api.table("metrics"));
+  const [view, setView] = useState<"mc" | "pair">("mc");
+  if (!m0.data) return <Page eyebrow="Results" icon={BarChart3} title="How well does it separate CN, MCI and AD, inside and outside ADNI?">{m0.error ? <Pending what="Metrics" /> : <Loading />}</Page>;
+  return (
+    <Page eyebrow="Results" icon={BarChart3} title="How well does it separate CN, MCI and AD, inside and outside ADNI?"
+      lead="One model is trained on ADNI clinical diagnosis only, then evaluated on held-out ADNI subjects and, without any retraining, on OASIS-3. Bars show AUROC with 95% bootstrap confidence intervals.">
+      <Seg value={view} onChange={setView} options={[["mc", "CN vs MCI vs AD (3-class)"], ["pair", "Earlier binary models"]]} />
+      {view === "mc" ? <ResultsMC rows={m0.data.rows} /> : <ResultsBinary />}
+    </Page>
+  );
+}
+
+function ResultsBinary() {
   const [task, setTask] = useState<Task>("cn_ad");
   const [def, setDef] = useState<Def>("clinical");
   const m = useApi(() => api.table("metrics"));
@@ -22,15 +37,16 @@ export default function Results() {
   const curves = useApi(() => Promise.all(["adni", "oasis3"].map((c) => api.file("curves", `${cnn}_${c}_${def}_roc`))), [task, def]);
   const conf = useApi(() => Promise.all(["adni", "oasis3"].map((c) => api.file("confusion", `${cnn}_${c}_${def}`))), [task, def]);
   const tc = useApi(async () => (await api.file("training_curves", `proto_resnet3d_${task}_s1`)) ?? api.file("training_curves", `proto_resnet3d_${task}_s0`), [task]);
-  if (!m.data) return <Page title="Results"><Pending what="Metrics" /></Page>;
+  if (!m.data) return m.error ? <Pending what="Metrics" /> : <Loading />;
   const rows = m.data.rows;
   const models = ORDER.filter((k) => runFor(rows, k, task));
   const get = (run: string | undefined, cohort: string, metric = "auroc", subset = "all", d: Def = def) =>
     rows.find((r) => r.run_id === run && r.cohort === cohort && r.label_def === d && r.subset === subset && r.metric === metric);
   const bars = (["adni", "oasis3"] as const).map((c) => {
     const rr = models.map((k) => get(runFor(rows, k, task), c));
-    return { type: "bar", name: COHORT[c], x: models.map((k) => MODEL_NAME[k]), y: rr.map((r) => r?.value ?? null),
-      marker: { color: c === "adni" ? C.int : C.ext }, text: rr.map((r) => (r ? fmt(r.value, 2) : "")), textposition: "outside",
+    return { type: "bar", name: COHORT[c], x: models.map((k) => MODEL_NAME[k]), y: rr.map((r) => (r ? Number(r.value) - 0.4 : null)), base: 0.4,
+      customdata: rr.map((r) => (r ? fmt(r.value, 3) : "")), hovertemplate: "%{x}<br>AUROC %{customdata}<extra>%{fullData.name}</extra>",
+      marker: { color: c === "adni" ? C.int : C.ext }, text: rr.map((r) => (r ? fmt(r.value, 2) : "")), textposition: "inside", insidetextanchor: "start", textfont: { color: "#ffffff", size: 12 },
       error_y: { type: "data", symmetric: false, color: "#94a3b8", array: rr.map((r) => (r ? Number(r.ci_high) - Number(r.value) : 0)), arrayminus: rr.map((r) => (r ? Number(r.value) - Number(r.ci_low) : 0)) } };
   });
   const defBars = (["adni", "oasis3"] as const).map((c) => ({
@@ -41,8 +57,7 @@ export default function Results() {
   const roc = (d: (TableResp | null)[] | null) => (d ?? []).map((x, i) => x && ({ type: "scatter", mode: "lines", name: COHORT[["adni", "oasis3"][i]],
     x: x.rows.map((r) => r.x), y: x.rows.map((r) => r.y), line: { width: 3, color: i ? C.ext : C.int } })).filter(Boolean);
   return (
-    <Page eyebrow="Results" title="How well does it detect AD and MCI, inside and outside ADNI?"
-      lead="Every model is trained on ADNI clinical diagnosis only, then evaluated on held-out ADNI subjects and, without any retraining, on OASIS-3. Bars show AUROC with 95% bootstrap confidence intervals.">
+    <>
       <div className="flex flex-wrap items-center gap-4">
         <Seg value={task} onChange={setTask} options={[["cn_ad", "CN vs AD"], ["cn_mci", "CN vs MCI (early)"]]} />
         <Seg value={def} onChange={setDef} options={[["clinical", "Clinical labels"], ["cdr", "CDR labels"], ["amyloid", "Amyloid-confirmed"]]} />
@@ -109,7 +124,6 @@ export default function Results() {
           )}
         </>
       )}
-      <Note>Current models are trained on 2,019 ADNI subjects and evaluated on a stratified OASIS-3 set; the full study adds the remaining scans, a 5-seed ensemble and a transfer-learning architecture.</Note>
-    </Page>
+    </>
   );
 }

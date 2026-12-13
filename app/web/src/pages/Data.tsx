@@ -2,7 +2,8 @@ import { useState } from "react";
 import { api, type Row } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { C, Chart } from "../components/Chart";
-import { Note, Page, Pending, Seg } from "../components/ui";
+import { Database } from "lucide-react";
+import { Loading, Note, Page, Pending, Seg } from "../components/ui";
 
 const CLS = ["CN", "MCI", "AD"];
 const COH: [string, string, string][] = [["adni", "ADNI", C.int], ["oasis3", "OASIS-3", C.ext]];
@@ -12,7 +13,7 @@ export default function Data() {
   const cs = useApi(() => api.table("cohort_summary"));
   const ov = useApi(() => api.table("label_overlap"));
   const lk = useApi(() => api.table("leakage_checks"));
-  if (!cs.data?.rows.length) return <Page title="Data & cohorts"><Pending what="Cohort summary" /></Page>;
+  if (!cs.data?.rows.length) return <Page eyebrow="Data" icon={Database} title="Data & cohorts">{cs.loading ? <Loading /> : <Pending what="Cohort summary" />}</Page>;
   const rows = cs.data.rows.filter((r) => r.label_def === def);
   const g = (c: string, v: string, k: string, f: keyof Row = "count") => rows.find((r) => r.cohort === c && r.variable === v && r.group === k)?.[f] as number | undefined;
   const ovRows = (ov.data?.rows ?? []).filter((r) => r.def_a === "dx_clinical" && r.def_b === "dx_cdr");
@@ -25,7 +26,7 @@ export default function Data() {
       texttemplate: "%{text}", colorscale: [[0, "#f8fafc"], [1, c === "adni" ? C.int : C.ext]], showscale: false } as Plotly.Data;
   };
   return (
-    <Page eyebrow="Data" title="Two independent cohorts, three ways to label them"
+    <Page eyebrow="Data" icon={Database} title="Two independent cohorts, three ways to label them"
       lead={<>One baseline T1-weighted MRI per subject. Models are trained on <b>ADNI</b> only; <b>OASIS-3</b> is a locked external test cohort. Every subject is labelled three ways so we can measure <i>label-definition shift</i>.</>}>
       <div className="grid gap-4 md:grid-cols-2">
         {COH.map(([c, name, col]) => {
@@ -61,7 +62,7 @@ export default function Data() {
             data={[heat(c)]} layout={{ margin: { l: 110, r: 10, t: 10, b: 50 } }} source="results/label_overlap.csv" />
         ))}
       </div>
-      <Note>The off-diagonal cells are <b>label-definition shift</b>: the same person counts as a different class depending on the cohort's diagnostic practice. Contribution C1 measures how much of the cross-cohort performance drop this explains.</Note>
+      <Note>The off-diagonal cells are <b>label-definition shift</b>: the same person counts as a different class depending on the cohort's diagnostic practice. The shift decomposition on the Reliability page measures how much of the cross-cohort performance drop this explains.</Note>
       {lk.data?.rows.length ? (
         <div className="card">
           <h3 className="h2 mb-3">Leakage checks</h3>
@@ -69,7 +70,7 @@ export default function Data() {
             {lk.data.rows.slice(0, 3).map((r) => (
               <div key={String(r.check)} className="rounded-xl bg-emerald-50 px-4 py-3 text-sm">
                 <div className="font-semibold text-emerald-700">✓ {String(r.check).replace(/_/g, " ")}</div>
-                <div className="text-emerald-800/80">{String(r.detail)}</div>
+                <div className="text-emerald-800/80">{String(r.detail).replace("OASIS-3/AIBL used only as test (PROTOCOL.md)", "OASIS-3 used only for testing")}</div>
               </div>
             ))}
           </div>

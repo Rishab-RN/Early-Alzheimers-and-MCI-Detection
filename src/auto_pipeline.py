@@ -46,14 +46,18 @@ def running(script: str) -> bool:
 
 
 def oasis_manifest() -> Path:
-    """All downloaded OASIS-3 T1w scans (one per subject), labelled or not."""
+    """Downloaded OASIS-3 T1w scans (one per subject) that carry at least one label definition."""
     rows = []
     for nii in sorted(glob.glob(str(ROOT / "oasis3_t1w" / "*" / "*" / "*.nii.gz"))):
         p = Path(nii)
         rows.append({"key": p.parent.name, "cohort": "oasis3", "path": str(p)})
+    # skip scans with no label under any definition (PLAN.md 0.2; DECISIONS 2026-12-09)
+    import pandas as pd
+    lab = pd.read_csv(ROOT / "data" / "labels" / "oasis3_labels.csv")
+    keep = set(lab[lab[["dx_clinical", "dx_cdr", "dx_amyloid"]].notna().any(axis=1)].key)
     seen, uniq = set(), []
     for r in rows:
-        if r["key"] not in seen:
+        if r["key"] in keep and r["key"] not in seen:
             seen.add(r["key"]); uniq.append(r)
     out = ROOT / "data" / "manifests" / "oasis3.csv"
     with out.open("w", newline="", encoding="utf-8") as fh:

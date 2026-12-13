@@ -1,0 +1,20 @@
+| set | quantity | feature_or_group | value | ci_low | ci_high | n | n_pos |
+|---|---|---|---|---|---|---|---|
+| adni_test | pMCI_vs_sMCI_auroc | continuum_score | 0.792 | 0.701 | 0.878 | 120 | 32.0 |
+| adni_test | pMCI_vs_sMCI_auroc | P_AD | 0.791 | 0.702 | 0.876 | 120 | 32.0 |
+| adni_test | pMCI_vs_sMCI_auroc | hippocampal_volume | 0.732 | 0.63 | 0.826 | 113 | 30.0 |
+| adni_test | delong_p_score_vs_hv | continuum_score | 0.072 | nan | nan | 113 | 30.0 |
+| adni_test | spearman_cdrsb | all | 0.651 | 0.594 | 0.706 | 468 | nan |
+| adni_test | spearman_cdrsb | MCI_clinical | 0.315 | 0.179 | 0.438 | 201 | nan |
+| adni_test | spearman_mmse | all | -0.572 | -0.635 | -0.501 | 470 | nan |
+| adni_test | spearman_mmse | MCI_clinical | -0.369 | -0.487 | -0.24 | 201 | nan |
+| adni_val+test | pMCI_vs_sMCI_auroc | continuum_score | 0.811 | 0.747 | 0.87 | 244 | 69.0 |
+| adni_val+test | pMCI_vs_sMCI_auroc | P_AD | 0.81 | 0.745 | 0.868 | 244 | 69.0 |
+| adni_val+test | pMCI_vs_sMCI_auroc | hippocampal_volume | 0.641 | 0.523 | 0.75 | 114 | 33.0 |
+| adni_val+test | delong_p_score_vs_hv | continuum_score | 0.0 | nan | nan | 114 | 33.0 |
+| oasis3 | pMCI_vs_sMCI_auroc | continuum_score | 0.577 | 0.3 | 0.852 | 19 | 6.0 |
+| oasis3 | pMCI_vs_sMCI_auroc | P_AD | 0.615 | 0.354 | 0.875 | 19 | 6.0 |
+| oasis3 | spearman_cdrsb | all | 0.577 | 0.535 | 0.613 | 1334 | nan |
+| oasis3 | spearman_cdrsb | MCI_clinical | -0.014 | -0.352 | 0.323 | 37 | nan |
+| oasis3 | spearman_mmse | all | -0.473 | -0.519 | -0.425 | 1332 | nan |
+| oasis3 | spearman_mmse | MCI_clinical | -0.321 | -0.618 | 0.008 | 37 | nan |

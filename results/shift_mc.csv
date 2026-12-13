@@ -1,0 +1,17 @@
+run_id,cohort,harmonised_label,component,value,ci_low,ci_high
+final_mc,oasis3,dx_amyloid,total_drop,-0.02422,-0.07355,0.02262
+final_mc,oasis3,dx_amyloid,shapley_label,-0.05952,-0.10415,0.07248
+final_mc,oasis3,dx_amyloid,shapley_age_sex,-0.07494,-0.16221,0.01661
+final_mc,oasis3,dx_amyloid,shapley_field,0.00606,-0.03133,0.03652
+final_mc,oasis3,dx_amyloid,residual,0.10419,-0.10882,0.22025
+final_mc,oasis3,dx_amyloid,seq_label,-0.03939,-0.09908,0.01704
+final_mc,oasis3,dx_amyloid,seq_age_sex,-0.06124,-0.1914,0.11548
+final_mc,oasis3,dx_amyloid,seq_field,-0.02778,-0.08582,0.06941
+final_mc,oasis3,dx_cdr,total_drop,-0.02422,-0.07355,0.02262
+final_mc,oasis3,dx_cdr,shapley_label,-0.0153,-0.04013,0.0738
+final_mc,oasis3,dx_cdr,shapley_age_sex,-0.06766,-0.13722,-0.01488
+final_mc,oasis3,dx_cdr,shapley_field,0.02333,-0.01661,0.04489
+final_mc,oasis3,dx_cdr,residual,0.03541,-0.0686,0.10949
+final_mc,oasis3,dx_cdr,seq_label,-0.0088,-0.04713,0.03274
+final_mc,oasis3,dx_cdr,seq_age_sex,-0.06853,-0.12482,0.00807
+final_mc,oasis3,dx_cdr,seq_field,0.01771,-0.0458,0.09054

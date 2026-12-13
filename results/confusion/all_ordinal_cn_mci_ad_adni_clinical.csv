@@ -1,0 +1,10 @@
+true,pred,count
+CN,CN,171
+CN,MCI,13
+CN,AD,12
+MCI,CN,87
+MCI,MCI,27
+MCI,AD,87
+AD,CN,3
+AD,MCI,1
+AD,AD,70

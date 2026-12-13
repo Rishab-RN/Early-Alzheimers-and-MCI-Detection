@@ -1,35 +1,103 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --color-ink-950: #0a0f1e;
   --color-ink-900: #0f172a;
+  --color-ink-800: #1e293b;
   --color-ink-700: #334155;
   --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
   --color-ink-300: #cbd5e1;
+  --color-ink-200: #e2e8f0;
   --color-ink-100: #f1f5f9;
+  --color-ink-50: #f8fafc;
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
   --color-brand-500: #6366f1;
   --color-brand-600: #4f46e5;
   --color-brand-700: #4338ca;
-  --color-ext-500: #f59e0b;
-  --color-ext-50: #fffbeb;
+  --color-brand-900: #312e81;
+  /* chart identities (validated: dataviz validator, light surface) */
+  --color-int-500: #257de0;
+  --color-ext-500: #f47230;
+  --color-ext-50: #fff4ed;
+  --color-cn-500: #00b894;
+  --color-mci-500: #f2a600;
+  --color-ad-500: #ec4647;
 }
 
 html { font-size: 16px; scroll-behavior: smooth; }
-body { @apply bg-[#f6f7fb] text-ink-900 antialiased; }
+body {
+  @apply bg-[#f3f5fa] text-ink-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+::selection { @apply bg-brand-200 text-ink-900; }
 
-.card { @apply rounded-2xl border border-ink-300/60 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]; }
-.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-600; }
-.h1 { @apply text-3xl font-semibold tracking-tight text-ink-900 md:text-4xl; }
-.h2 { @apply text-lg font-semibold tracking-tight text-ink-900; }
+/* ---------- surfaces ---------- */
+.card {
+  @apply rounded-2xl border border-ink-200/80 bg-white p-6;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.18);
+}
+.card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-200; }
+.card-hover:hover { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -20px rgba(79, 70, 229, 0.35); }
+.panel-dark {
+  @apply relative overflow-hidden rounded-3xl text-white;
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(99, 102, 241, 0.45), transparent 60%),
+    radial-gradient(700px 380px at 100% 100%, rgba(14, 165, 233, 0.28), transparent 60%),
+    linear-gradient(135deg, #0b1124 0%, #151b3d 55%, #0d1a33 100%);
+}
+.grid-bg {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 30% 20%, black 30%, transparent 75%);
+}
+
+/* ---------- type ---------- */
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-brand-600; }
+.h1 { @apply text-3xl font-semibold tracking-tight text-ink-900 md:text-[40px] md:leading-[1.1]; font-family: var(--font-display); }
+.h2 { @apply text-[17px] font-semibold tracking-tight text-ink-900; }
 .lead { @apply text-[15px] leading-relaxed text-ink-700; }
 .muted { @apply text-ink-500; }
 .pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
-.seg { @apply inline-flex rounded-xl border border-ink-300/70 bg-white p-1 text-sm; }
-.seg button { @apply rounded-lg px-3 py-1.5 font-medium text-ink-500 transition; }
-.seg button[data-on="true"] { @apply bg-brand-600 text-white shadow-sm; }
+.swatch { @apply inline-block h-2.5 w-2.5 shrink-0 rounded-[3px]; }
+
+/* ---------- controls ---------- */
+.seg { @apply inline-flex rounded-xl bg-ink-200/60 p-1 text-sm ring-1 ring-inset ring-ink-200; }
+.seg button { @apply rounded-lg px-3.5 py-1.5 font-medium text-ink-500 transition hover:text-ink-900; }
+.seg button[data-on="true"] { @apply bg-white text-ink-900 shadow-sm ring-1 ring-black/5; }
+.seg-dark { @apply bg-white/5 ring-white/10; }
+.seg-dark button { @apply text-ink-400 hover:text-white; }
+.seg-dark button[data-on="true"] { @apply bg-white/15 text-white ring-white/10; }
+.btn, .btn-primary, .btn-ghost { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition; }
+.btn-primary { @apply bg-brand-600 text-white shadow-[0_8px_20px_-8px_rgba(79,70,229,0.7)] hover:bg-brand-700; }
+.btn-ghost { @apply border border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50; }
+select.input { @apply rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm shadow-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100; }
+
+/* ---------- tables ---------- */
 table.data { @apply w-full text-sm; }
-table.data th { @apply border-b border-ink-300/70 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-500; }
+table.data th { @apply whitespace-nowrap border-b border-ink-200 bg-ink-50 px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-500 first:rounded-l-lg last:rounded-r-lg; }
 table.data td { @apply border-b border-ink-100 px-3 py-2.5 tabular-nums; }
+table.data tbody tr { @apply transition-colors hover:bg-ink-50/80; }
 table.data tr:last-child td { @apply border-b-0; }
+
+/* ---------- motion ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 0.35s ease-out both; }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  @apply rounded-2xl;
+  background: linear-gradient(90deg, #eef1f6 0px, #f7f9fc 160px, #eef1f6 320px);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .skeleton { animation: none; }
+  .card-hover { @apply transition-none hover:translate-y-0; }
+}

@@ -2,13 +2,15 @@ import { useState } from "react";
 import { api, fmt, METHOD } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { C, Chart } from "../components/Chart";
+import { ShieldCheck } from "lucide-react";
 import { Note, Page, Pending, Seg } from "../components/ui";
+import ReliabilityMC from "./ReliabilityMC";
 
 type Task = "cn_ad" | "cn_mci";
 const METHODS = ["msp", "energy", "mc_dropout", "feature_maha", "adrs"];
 const COMP: Record<string, string> = { label_definition: "Label definition", age_sex: "Age / sex", field_strength: "Field strength", residual: "Residual shift" };
 
-export default function Reliability() {
+function ReliabilityBinary() {
   const [task, setTask] = useState<Task>("cn_ad");
   const [coh, setCoh] = useState<"adni" | "oasis3">("oasis3");
   const run = `proto_resnet3d_${task}_s0`;
@@ -21,8 +23,7 @@ export default function Reliability() {
   const comps = ["label_definition", "age_sex", "field_strength", "residual"].map((k) => dec.find((r) => r.component === k));
   const total = dec.find((r) => r.component === "total_drop");
   return (
-    <Page eyebrow="Robustness & reliability (C1, C3)" title="Why does performance drop, and can we tell when the model is wrong?"
-      lead="Left: where the ADNI → OASIS-3 AUROC drop comes from. Right: how well different uncertainty scores flag the scans the model misclassifies, including our label-free ADRS score.">
+    <>
       <div className="flex flex-wrap items-center gap-4">
         <Seg value={task} onChange={setTask} options={[["cn_ad", "CN vs AD"], ["cn_mci", "CN vs MCI"]]} />
         <Seg value={coh} onChange={setCoh} options={[["oasis3", "OASIS-3 (external)"], ["adni", "ADNI (internal)"]]} />
@@ -33,12 +34,12 @@ export default function Reliability() {
             data={[{ type: "waterfall", orientation: "v", measure: [...comps.map(() => "relative"), "total"], x: [...comps.map((_, i) => COMP[Object.keys(COMP)[i]]), "Total drop"],
               y: [...comps.map((r) => Number(r?.value ?? 0)), 0], text: [...comps.map((r) => fmt(r?.value, 3)), fmt(total.value, 3)], textposition: "outside",
               increasing: { marker: { color: C.int } }, decreasing: { marker: { color: C.green } }, totals: { marker: { color: C.ext } }, connector: { line: { color: "#cbd5e1" } } }] as Plotly.Data[]}
-            layout={{ yaxis: { title: { text: "Δ AUROC" } }, showlegend: false }} source="results/shift_decomposition.csv" />
+            layout={{ yaxis: { title: { text: "Δ AUROC" }, range: [-0.1, 0.15] }, showlegend: false, margin: { t: 20 } }} source="results/shift_decomposition.csv" />
         ) : <Pending what="Shift decomposition" />}
         {rows.length ? (
           <Chart title="Detecting the model's own mistakes" subtitle="AUROC for separating wrong from correct predictions (0.5 = no better than chance)"
-            data={[{ type: "bar", x: METHODS.map((m) => METHOD[m]), y: METHODS.map((m) => g(m, "err_auroc") ?? null), text: METHODS.map((m) => fmt(g(m, "err_auroc"), 2)), textposition: "outside",
-              marker: { color: METHODS.map((m) => (m === "adrs" ? C.int : "#c7d2fe")) } }] as Plotly.Data[]}
+            data={[{ type: "bar", x: METHODS.map((m) => METHOD[m]), y: METHODS.map((m) => g(m, "err_auroc") ?? null), text: METHODS.map((m) => fmt(g(m, "err_auroc"), 2)), textposition: "outside", cliponaxis: false,
+              marker: { color: METHODS.map((m) => (m === "adrs" ? C.int : C.soft)) } }] as Plotly.Data[]}
             layout={{ yaxis: { range: [0.3, 1], title: { text: "error-detection AUROC" } }, showlegend: false }} source="results/reliability.csv" />
         ) : <Pending what="Reliability scores" />}
       </div>
@@ -59,7 +60,18 @@ export default function Reliability() {
           </table>
         </div>
       )}
-      <Note>ADRS needs no labels on the new cohort: it measures how unusual a scan's explanation pattern is compared with ADNI validation scans. In the full study it is also compared with a deep ensemble and with GAIA-style attribution-abnormality scores.</Note>
+      <Note>ADRS needs no labels on the new cohort: it measures how unusual a scan's explanation pattern is compared with ADNI validation scans. Softmax confidence remains the strongest single warning signal; ADRS adds an explanation-based view that needs no target labels.</Note>
+    </>
+  );
+}
+
+export default function Reliability() {
+  const [view, setView] = useState<"mc" | "pair">("mc");
+  return (
+    <Page eyebrow="Robustness & reliability" icon={ShieldCheck} title="Why do results change across cohorts, and can we tell when the model is wrong?"
+      lead="How much of the cross-cohort difference comes from how patients are labelled, how the single CN → MCI → AD score behaves, and how well uncertainty scores flag the model's own mistakes.">
+      <Seg value={view} onChange={setView} options={[["mc", "CN vs MCI vs AD (3-class)"], ["pair", "Earlier binary models"]]} />
+      {view === "mc" ? <ReliabilityMC /> : <ReliabilityBinary />}
     </Page>
   );
 }
